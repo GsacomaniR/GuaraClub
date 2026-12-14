@@ -375,3 +375,49 @@ jobTabs.forEach((tab) => {
     });
   });
 });
+
+// Enviar Mensagem no Chat
+const sendBtn = document.getElementById('sendBtn');
+const inputMsg = document.getElementById('mi');
+
+if (sendBtn && inputMsg) {
+  function send() {
+    const text = inputMsg.value.trim();
+    if (!text) return;
+
+    let mineArea = document.getElementById('mine');
+    if (!mineArea && selectedConversation && chatArea) {
+      mineArea = document.createElement('div');
+      mineArea.id = 'mine';
+      chatArea.appendChild(mineArea);
+    }
+    if (!mineArea) {
+      console.error('Não foi possível enviar a mensagem: área de mensagens não encontrada.');
+      return;
+    }
+
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'm me';
+    const bubble = document.createElement('div');
+    bubble.className = 'bub';
+    const sender = document.createElement('b');
+    sender.textContent = 'Você';
+    bubble.appendChild(sender);
+    bubble.appendChild(document.createTextNode(text));
+    msgDiv.appendChild(bubble);
+    mineArea.appendChild(msgDiv);
+    if (selectedConversation) {
+      selectedConversation.messages.push({ from: 'me', text });
+      renderConversationList();
+    }
+    inputMsg.value = '';
+    if (chatArea) {
+      chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: 'smooth' });
+    }
+  }
+
+  sendBtn.addEventListener('click', send);
+  inputMsg.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') send();
+  });
+}
