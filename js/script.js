@@ -77,3 +77,156 @@ if (menuToggle && navMenu) {
     if (event.key === 'Escape') setMenuOpen(false);
   });
 }
+
+// Conversas do Chat
+const conversationList = document.getElementById('conversationList');
+const messageThread = document.getElementById('messageThread');
+const chatArea = document.getElementById('chatArea');
+const threadHeader = document.getElementById('threadHeader');
+const threadName = document.getElementById('threadName');
+const backToConversations = document.getElementById('backToConversations');
+const requestPanel = document.getElementById('requestPanel');
+const chatTabs = document.querySelectorAll('[data-chat-tab]');
+const defaultThreadMarkup = chatArea ? chatArea.innerHTML : '';
+const messageRequests = [
+  { name: 'Mariana Alves', avatar: '👩🏾', preview: 'Oi! Vi seu perfil na comunidade e queria tirar uma dúvida.' },
+  { name: 'Pedro Costa', avatar: '🧔🏻', preview: 'Você pode me ajudar com uma questão de JavaScript?' },
+  { name: 'Julia Ferreira', avatar: '👩🏻', preview: 'Adorei seu projeto! Podemos conversar sobre ele?' },
+  { name: 'Lucas Rocha', avatar: '👨🏾', preview: 'Olá! Também estou começando na área de tecnologia.' }
+];
+const friendRequests = [
+  { name: 'Fernanda Melo', avatar: '👩🏾' },
+  { name: 'Gustavo Nunes', avatar: '🧔🏻' },
+  { name: 'Isabela Souza', avatar: '👩🏼‍🦱' }
+];
+const conversations = [
+  {
+    name: 'Ana Costa',
+    avatar: '👩‍🦱',
+    unread: 2,
+    messages: [
+      { from: 'them', text: 'Oi! Você viu o material novo sobre inteligência artificial?' },
+      { from: 'me', text: 'Ainda não, sobre o que é?' },
+      { from: 'them', text: 'Separei alguns links para compartilhar com o grupo.' },
+      { from: 'me', text: 'Legal! Pode me mandar que vou dar uma olhada.' }
+    ]
+  },
+  {
+    name: 'Bia Martins',
+    avatar: '👩🏻',
+    unread: 0,
+    messages: [
+      { from: 'them', text: 'Conseguiu terminar aquele projeto?' },
+      { from: 'me', text: 'Quase! Estou ajustando a página inicial.' },
+      { from: 'them', text: 'Se quiser, posso revisar o código com você.' },
+      { from: 'me', text: 'Aceito, obrigada! Te mando ainda hoje.' }
+    ]
+  },
+  {
+    name: 'Carol Oliveira',
+    avatar: '👩‍🦰',
+    unread: 3,
+    messages: [
+      { from: 'them', text: 'Vai participar do encontro de tecnologia neste sábado?' },
+      { from: 'me', text: 'Quero sim! Onde vai ser?' },
+      { from: 'them', text: 'O pessoal confirmou o horário para as 14h!' },
+      { from: 'them', text: 'Me avisa se você for 😊' },
+      { from: 'me', text: 'Combinado, vou confirmar minha presença.' }
+    ]
+  },
+  {
+    name: 'Diego Santos',
+    avatar: '👨🏽‍💻',
+    unread: 0,
+    messages: [
+      { from: 'them', text: 'Encontrei uma solução para aquele erro no banco.' },
+      { from: 'me', text: 'Boa! O que estava causando o problema?' },
+      { from: 'them', text: 'Depois te mando o exemplo funcionando.' },
+      { from: 'me', text: 'Valeu, vai ajudar bastante.' }
+    ]
+  },
+  {
+    name: 'Rafael Lima',
+    avatar: '👨🏻‍🦰',
+    unread: 0,
+    messages: [
+      { from: 'them', text: 'Obrigado pelas dicas de portfólio!' },
+      { from: 'me', text: 'Imagina! Como está ficando?' },
+      { from: 'them', text: 'Já comecei a organizar meus projetos.' },
+      { from: 'me', text: 'Legal, depois quero ver como ficou.' }
+    ]
+  }
+];
+let selectedConversation = null;
+
+function renderRequests(containerId, requests, previewText) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  requests.forEach((request) => {
+    const item = document.createElement('div');
+    item.className = 'request-item';
+    const avatar = document.createElement('span');
+    avatar.className = 'conversation-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = request.avatar;
+
+    const details = document.createElement('span');
+    details.className = 'conversation-details';
+    const name = document.createElement('b');
+    name.className = 'conversation-name';
+    name.textContent = request.name;
+    details.appendChild(name);
+    if (request.preview || previewText) {
+      const preview = document.createElement('span');
+      preview.className = 'conversation-preview';
+      preview.textContent = request.preview || previewText;
+      details.appendChild(preview);
+    }
+
+    item.append(avatar, details);
+    container.appendChild(item);
+  });
+}
+
+renderRequests('messageRequests', messageRequests);
+renderRequests('friendRequests', friendRequests, 'Quer se conectar com você.');
+
+function renderConversationList() {
+  if (!conversationList) return;
+  conversationList.replaceChildren();
+
+  conversations.forEach((conversation) => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'conversation-item';
+
+    const avatar = document.createElement('span');
+    avatar.className = 'conversation-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    avatar.textContent = conversation.avatar;
+
+    const details = document.createElement('span');
+    details.className = 'conversation-details';
+    const name = document.createElement('b');
+    name.className = 'conversation-name';
+    name.textContent = conversation.name;
+    const preview = document.createElement('span');
+    preview.className = 'conversation-preview';
+    const lastMessage = conversation.messages[conversation.messages.length - 1];
+    preview.textContent = `${lastMessage.from === 'me' ? 'Você: ' : ''}${lastMessage.text}`;
+    details.append(name, preview);
+    item.append(avatar, details);
+
+    if (conversation.unread > 0) {
+      const unread = document.createElement('span');
+      unread.className = 'unread-count';
+      unread.textContent = String(conversation.unread);
+      unread.setAttribute('aria-label', `${conversation.unread} mensagens não lidas`);
+      item.appendChild(unread);
+    }
+
+    item.addEventListener('click', () => openConversation(conversation));
+    conversationList.appendChild(item);
+  });
+}
