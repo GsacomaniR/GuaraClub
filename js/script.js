@@ -307,3 +307,71 @@ if (conversationList && messageThread && chatArea) {
     });
   }
 }
+
+const communityTabs = document.querySelectorAll('[data-community-tab]');
+const communityPanels = document.querySelectorAll('[data-community-panel]');
+
+communityTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const selectedPanel = tab.dataset.communityTab;
+    communityTabs.forEach((item) => {
+      const isSelected = item === tab;
+      item.classList.toggle('on', isSelected);
+      item.setAttribute('aria-selected', String(isSelected));
+    });
+    communityPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.communityPanel !== selectedPanel;
+    });
+  });
+});
+
+const newsTabs = document.querySelectorAll('[data-news-tab]');
+const newsPanels = document.querySelectorAll('[data-news-panel]');
+
+newsTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const selectedPanel = tab.dataset.newsTab;
+    newsTabs.forEach((item) => {
+      const isSelected = item === tab;
+      item.classList.toggle('on', isSelected);
+      item.setAttribute('aria-selected', String(isSelected));
+    });
+    newsPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.newsPanel !== selectedPanel;
+    });
+  });
+});
+
+const homeTabs = document.querySelectorAll('[data-home-tab]');
+const homePanels = document.querySelectorAll('[data-home-panel]');
+
+homeTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const selectedPanel = tab.dataset.homeTab;
+    homeTabs.forEach((item) => {
+      const isSelected = item === tab;
+      item.classList.toggle('on', isSelected);
+      item.setAttribute('aria-selected', String(isSelected));
+    });
+    homePanels.forEach((panel) => {
+      panel.hidden = panel.dataset.homePanel !== selectedPanel;
+    });
+  });
+});
+
+const jobTabs = document.querySelectorAll('[data-job-tab]');
+const jobPanels = document.querySelectorAll('[data-job-panel]');
+
+jobTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    const selectedPanel = tab.dataset.jobTab;
+    jobTabs.forEach((item) => {
+      const isSelected = item === tab;
+      item.classList.toggle('on', isSelected);
+      item.setAttribute('aria-selected', String(isSelected));
+    });
+    jobPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.jobPanel !== selectedPanel;
+    });
+  });
+});
