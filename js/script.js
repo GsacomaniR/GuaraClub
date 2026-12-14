@@ -230,3 +230,80 @@ function renderConversationList() {
     conversationList.appendChild(item);
   });
 }
+
+function renderConversation(conversation) {
+  if (!chatArea) return;
+  chatArea.replaceChildren();
+  conversation.messages.forEach(({ from, text }) => {
+    const message = document.createElement('div');
+    message.className = from === 'me' ? 'm me' : 'm';
+    const bubble = document.createElement('div');
+    bubble.className = 'bub';
+    const sender = document.createElement('b');
+    sender.textContent = from === 'me' ? 'Você' : conversation.name;
+    bubble.append(sender, document.createTextNode(text));
+    if (from === 'them') {
+      const avatar = document.createElement('div');
+      avatar.className = 'av';
+      avatar.textContent = conversation.avatar;
+      message.appendChild(avatar);
+    }
+    message.appendChild(bubble);
+    chatArea.appendChild(message);
+  });
+
+  const mineArea = document.createElement('div');
+  mineArea.id = 'mine';
+  chatArea.appendChild(mineArea);
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function openConversation(conversation) {
+  selectedConversation = conversation;
+  if (threadName) threadName.textContent = conversation.name;
+  if (threadHeader) threadHeader.hidden = false;
+  if (conversationList) conversationList.hidden = true;
+  if (messageThread) messageThread.hidden = false;
+  renderConversation(conversation);
+}
+
+if (conversationList && messageThread && chatArea) {
+  renderConversationList();
+
+  chatTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      chatTabs.forEach((item) => item.classList.toggle('on', item === tab));
+      selectedConversation = null;
+
+      if (tab.dataset.chatTab === 'messages') {
+        conversationList.hidden = false;
+        if (requestPanel) requestPanel.hidden = true;
+        messageThread.hidden = true;
+        if (threadHeader) threadHeader.hidden = true;
+        return;
+      }
+
+      conversationList.hidden = true;
+      if (requestPanel) requestPanel.hidden = tab.dataset.chatTab !== 'requests';
+      if (tab.dataset.chatTab === 'requests') {
+        messageThread.hidden = true;
+        if (threadHeader) threadHeader.hidden = true;
+        return;
+      }
+
+      messageThread.hidden = false;
+      if (threadHeader) threadHeader.hidden = true;
+      chatArea.innerHTML = defaultThreadMarkup;
+    });
+  });
+
+  if (backToConversations) {
+    backToConversations.addEventListener('click', () => {
+      conversationList.hidden = false;
+      if (requestPanel) requestPanel.hidden = true;
+      messageThread.hidden = true;
+      if (threadHeader) threadHeader.hidden = true;
+      renderConversationList();
+    });
+  }
+}
