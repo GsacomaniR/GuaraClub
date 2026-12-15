@@ -9,9 +9,6 @@
 </head>
 <body class="chat-page">
   <div class="app">
-    <!-- topo entra no commit 2 -->
-    <!-- colunas entram nos commits 3 a 7 -->
-    <!-- rodapé entra no commit 8 -->
   </div>
 
   <script src="../js/script.js"></script>
@@ -74,8 +71,36 @@
                 <div id="friendRequests"></div>
               </section>
             </div>
-            <!-- thread de mensagens entra no commit 6 -->
           </div>
         </div>
       </div>
     </div>
+
+            <div id="messageThread">
+              <div class="thread-header" id="threadHeader" hidden>
+                <button class="thread-back" id="backToConversations" type="button" aria-label="Voltar para conversas">
+                  <svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M19 12H5m0 0 6 6m-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <b id="threadName"></b>
+              </div>
+            <div class="chat" id="chatArea">
+              <div class="m">
+                <div class="av">👩‍🦱</div>
+                <div class="bub"><b style="color:#4aa3ff">Ana</b>Genteee, vocês viram que agora tá tudo tendo inteligência artificial? 😂</div>
+              </div>
+              <div class="m">
+                <div class="av">👩🏻</div>
+                <div class="bub"><b style="color:#ff8d8d">Bia</b>SIM KKKKK<br>Daqui a pouco a IA vai fazer até nosso trabalho da faculdade.</div>
+              </div>
+              <div class="m">
+                <div class="av">👩‍🦰</div>
+                <div class="bub"><b style="color:#5fe08a">Carol</b>Amiga, daqui a pouco? 👀<br>Já faz tempo que ela tá ajudando a gente KKKKK</div>
+              </div>
+              <div class="m">
+                <div class="av">👩‍🦱</div>
+                <div class="bub"><b style="color:#4aa3ff">Ana</b>Pior que é verdade 😂<br>Eu usei pra entender um código em C ontem.</div>
+              </div>
+              <div id="mine"></div>
+            </div>
